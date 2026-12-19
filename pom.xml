@@ -6,6 +6,14 @@
   <artifactId>aws-emulator-testcontainers</artifactId>
   <version>0.1.0-SNAPSHOT</version>
   <description>Testcontainers support for the AWS Emulator</description>
+  <url>https://github.com/ag-libs/aws-emulator</url>
+
+  <licenses>
+    <license>
+      <name>Apache License, Version 2.0</name>
+      <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+    </license>
+  </licenses>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

@@ -69,3 +69,8 @@ To use another image, pass `-Daws.emulator.image=<registry>/aws-emulator:1.0.132
 - It does not enforce IAM policies as AWS does. Do not use it to test permissions.
 - Its certificate covers `localhost`, `127.0.0.1` and `::1`, so a remote Docker host will not work.
 - Telemetry to AWS is on by default in the emulator; this image turns it off.
+
+## Licence
+
+This project is under the [Apache License 2.0](LICENSE). The AWS Emulator inside the image has its
+[own licence](https://github.com/aws/aws-emulator/blob/main/LICENSE).
