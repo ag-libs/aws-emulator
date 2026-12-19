@@ -20,7 +20,6 @@ RUN set -eu; \
     gpg --batch --status-fd 1 --verify emulator.deb.sig emulator.deb > status; \
     grep -q "VALIDSIG .* ${AWS_SIGNING_KEY}\$" status; \
     dpkg-deb -x emulator.deb /out; \
-    cp /usr/share/common-licenses/GPL-3 /usr/share/common-licenses/LGPL-3 /out/opt/aws-emulator/; \
     mkdir -p /out/home/emulator
 
 # No RUN below this line: the target architecture's binaries are never executed at build time.
