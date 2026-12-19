@@ -1,0 +1,28 @@
+version: 2
+
+# The cooldown avoids adopting a release that turns out to be compromised in its first days.
+# Security updates ignore it.
+updates:
+  - package-ecosystem: maven
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      maven:
+        update-types: [ minor, patch ]
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7

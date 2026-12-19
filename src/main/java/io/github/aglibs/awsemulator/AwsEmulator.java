@@ -1,9 +1,11 @@
 package io.github.aglibs.awsemulator;
 
 import com.github.dockerjava.api.command.InspectContainerResponse;
+import com.github.dockerjava.api.model.Capability;
 import java.net.URI;
 import java.security.KeyStore;
 import java.security.cert.CertificateFactory;
+import java.util.List;
 import java.util.Properties;
 import javax.net.ssl.TrustManagerFactory;
 import org.testcontainers.containers.GenericContainer;
@@ -59,7 +61,12 @@ public class AwsEmulator extends GenericContainer<AwsEmulator> {
     withExposedPorts(PORT);
     // AWS recommends this cap: all state is held in memory.
     withCreateContainerCmdModifier(
-        cmd -> cmd.getHostConfig().withMemory(MEMORY_BYTES).withMemorySwap(MEMORY_BYTES));
+        cmd ->
+            cmd.getHostConfig()
+                .withMemory(MEMORY_BYTES)
+                .withMemorySwap(MEMORY_BYTES)
+                .withCapDrop(Capability.ALL)
+                .withSecurityOpts(List.of("no-new-privileges")));
     waitingFor(Wait.forHttps("/__admin/health").allowInsecure());
   }
 
