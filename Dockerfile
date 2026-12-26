@@ -23,7 +23,7 @@ RUN set -eu; \
     mkdir -p /out/home/emulator
 
 # No RUN below this line: the target architecture's binaries are never executed at build time.
-FROM public.ecr.aws/amazonlinux/amazonlinux:2023-minimal@sha256:138685be79ef19677fccb868f07b3a84c57df58d9a7bef2b9fa1b63af2cf7d72
+FROM public.ecr.aws/amazonlinux/amazonlinux:2023-minimal@sha256:115cd96018a95d1e173735e9f947986b0fe2bd6015e4e3f6e9dea9130f303c65
 ARG AWS_EMULATOR_VERSION
 LABEL org.opencontainers.image.title="aws-emulator" \
       org.opencontainers.image.description="Unofficial image of the AWS Emulator for integration tests" \
